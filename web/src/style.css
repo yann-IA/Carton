@@ -2,6 +2,8 @@
 @font-face { font-family: Barlow; src: url(data:font/woff2;base64,{{font:barlow-500}}) format("woff2"); font-weight: 500; }
 @font-face { font-family: Barlow; src: url(data:font/woff2;base64,{{font:barlow-700}}) format("woff2"); font-weight: 700; }
 
+@font-face { font-family: Cyrillic; src: url(data:font/woff2;base64,{{font:cyrillic}}) format("woff2"); font-weight: 200 700; }
+
 :root {
   --kraft: #cda36a; --flap: #bd8f53; --groove: #94683a; --ink: #241a10; --paper: #fbfaf6;
   --mat: #1f4a9c; --mat-deep: #173a7e; --mat-line: #4f78c4; --cut: #e8372a; --glue: #ffd23f;
@@ -10,8 +12,8 @@
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--kraft); color: var(--ink); font: 500 16px/1.35 Barlow, "Arial Narrow", sans-serif; overflow: hidden; }
-h1, h2 { font: 800 1em/0.9 Stencil, Impact, sans-serif; text-transform: uppercase; margin: 0; }
+body { margin: 0; background: var(--kraft); color: var(--ink); font: 500 16px/1.35 Barlow, Cyrillic, "Arial Narrow", sans-serif; overflow: hidden; }
+h1, h2 { font: 800 1em/0.9 Stencil, Cyrillic, Impact, sans-serif; text-transform: uppercase; margin: 0; }
 p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
 :focus-visible { outline: 3px solid var(--mat); outline-offset: 2px; }
@@ -23,7 +25,7 @@ button, input, select, textarea { font: inherit; color: inherit; border-radius: 
 #flap { grid-area: 1 / 1; width: 304px; height: 100%; overflow-y: auto; background: var(--flap); padding: 26px 26px 40px; transform-origin: right; transition: transform .45s cubic-bezier(.3, .8, .3, 1); scrollbar-width: thin; scrollbar-color: var(--groove) transparent; justify-self: end; z-index: 1; }
 #box::after { content: ""; grid-area: 1 / 1; justify-self: end; width: 0; height: 100%; border-right: 3px dashed var(--groove); z-index: 2; pointer-events: none; }
 .shut #flap { transform: rotateY(-96deg); visibility: hidden; transition: transform .45s cubic-bezier(.6, 0, .8, .4), visibility 0s .45s; }
-#flap h2 { font-size: 46px; margin-bottom: 18px; }
+#flap h2 { font-size: min(46px, 252px * 1.95 / var(--len, 6)); margin-bottom: 18px; }
 #flap h3 { font-weight: 700; font-size: 16px; margin: 26px 0 8px; }
 #flap label { display: block; }
 #flap section > label, #ai > label, #flap .two { margin-top: 12px; }
@@ -33,14 +35,15 @@ button, input, select, textarea { font: inherit; color: inherit; border-radius: 
 input[type=number], input[type=url], input[type=password], select, textarea { display: block; width: 100%; height: 42px; margin-top: 3px; padding: 0 10px; border: 0; background: var(--paper); box-shadow: inset 2px 3px 0 #0003; }
 textarea { height: auto; padding: 10px; resize: vertical; line-height: 1.3; }
 select { appearance: none; padding-right: 28px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23241a10'/%3E%3C/svg%3E") no-repeat right 10px center / 10px; text-overflow: ellipsis; }
+[dir=rtl] select { padding: 0 10px 0 28px; background-position: left 10px center; }
 .unit { position: relative; display: block; color: #6b5a45; }
 .unit input { color: var(--ink); padding-right: 36px; font-variant-numeric: tabular-nums; }
-.unit { line-height: 42px; text-align: right; padding-right: 9px; margin-top: 3px; }
+.unit { direction: ltr; line-height: 42px; text-align: right; padding-right: 9px; margin-top: 3px; }
 .unit input { position: absolute; inset: 0; margin: 0; }
 .unit { isolation: isolate; } .unit input { z-index: -1; }
 input::-webkit-inner-spin-button { display: none; } input[type=number] { appearance: textfield; }
 
-.slab { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 0; background: var(--kraft); font-weight: 700; text-align: left; cursor: pointer; box-shadow: 0 4px 0 var(--groove); transition: transform .1s, box-shadow .1s; }
+.slab { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 0; background: var(--kraft); font-weight: 700; text-align: start; cursor: pointer; box-shadow: 0 4px 0 var(--groove); transition: transform .1s, box-shadow .1s; }
 .slab small { display: block; font-weight: 500; font-size: 14px; }
 .slab:hover { background: #dab27c; }
 .slab:active { transform: translateY(4px); box-shadow: none; }
@@ -73,12 +76,12 @@ input[type=range] { appearance: none; width: 100%; height: 44px; margin: 0; back
 input[type=range]:active { cursor: grabbing; }
 input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 36px; background: var(--paper); clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%); }
 input[type=range]::-moz-range-thumb { width: 26px; height: 36px; border: 0; border-radius: 0; background: var(--paper); clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%); }
-.slide output { display: block; font: 800 30px/1 Stencil, Impact, sans-serif; }
+.slide output { display: block; font: 800 30px/1 Stencil, Cyrillic, Impact, sans-serif; }
 
 /* Steps are the glue tabs of the flap. */
 #steps { grid-area: 1 / 2; justify-self: start; align-self: center; display: grid; gap: 10px; z-index: 3; }
 #steps button { width: 58px; height: 118px; border: 0; background: var(--flap); clip-path: polygon(0 0, 100% 16%, 100% 84%, 0 100%); cursor: pointer; display: grid; place-content: center; justify-items: center; gap: 6px; writing-mode: vertical-rl; font-size: 15px; transition: background .15s; }
-#steps b { font: 800 30px/1 Stencil, Impact, sans-serif; writing-mode: horizontal-tb; }
+#steps b { font: 800 30px/1 Stencil, Cyrillic, Impact, sans-serif; writing-mode: horizontal-tb; }
 #steps button:hover { background: #dab27c; }
 #steps button[aria-expanded=true] { background: var(--ink); color: var(--kraft); }
 
@@ -96,24 +99,28 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 36px; border: 0; bord
 #sheets { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 #sheets.drag { cursor: grabbing; }
 #mat header { position: absolute; left: 38px; right: 22px; top: 22px; display: flex; justify-content: space-between; align-items: start; gap: 12px; pointer-events: none; }
-#count { font: 800 30px/1 Stencil, Impact, sans-serif; text-transform: uppercase; text-shadow: 0 0 8px var(--mat), 0 0 8px var(--mat); }
+#count { font: 800 30px/1 Stencil, Cyrillic, Impact, sans-serif; text-transform: uppercase; text-shadow: 0 0 8px var(--mat), 0 0 8px var(--mat); }
 #tools { display: flex; gap: 6px; pointer-events: auto; }
 #tools button { width: 44px; height: 44px; padding: 10px; border: 0; background: var(--mat-deep); color: #fff; cursor: pointer; }
 #tools button:hover { background: #0f2b62; } #tools button:disabled { color: #ffffff55; pointer-events: none; }
+/* The language: its letters on a tile, the list of the system over it. */
+#tongue { position: relative; width: 44px; height: 44px; display: grid; place-items: center; background: var(--mat-deep); font: 800 22px/1 Stencil, Cyrillic, Impact, sans-serif; }
+#tongue select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; } #tongue option { color: var(--ink); font: 500 16px Barlow, Cyrillic, sans-serif; }
+#tongue:hover { background: #0f2b62; } #tongue:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
 #tools svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
 #tip { position: absolute; left: 38px; right: 22px; bottom: 22px; font-size: 15px; pointer-events: none; text-shadow: 0 0 6px var(--mat), 0 0 6px var(--mat), 0 0 6px var(--mat); }
 
 /* Sheets */
 .sheet { fill: var(--paper); } .drop { fill: #0d2453; opacity: .55; }
 @property --k { syntax: '<number>'; inherits: true; initial-value: 1; }
-.sheet-n { font: 800 min(15px / var(--k), 11px) Stencil, Impact, sans-serif; fill: #fff; }
+.sheet-n { font: 800 min(15px / var(--k), 11px) Stencil, Cyrillic, Impact, sans-serif; fill: #fff; }
 .tab { fill: #f1dcb4; } .blank .tab { fill: #fff; } .blank .num { fill: #777; } .blank .pname { opacity: .25; } .face { fill: #fff; }
 .mountain, .valley { stroke: #3b3b3b; stroke-width: .28; fill: none; }
 .mountain { stroke-dasharray: 2.4 1.2; } .valley { stroke-dasharray: 3 1 .5 1; }
 .light { stroke: #fff; } text.light { stroke: none; fill: #fff; }
 .outline { fill: none; stroke: #111; stroke-width: .4; stroke-linejoin: round; }
 .num { font: 700 1px Barlow, sans-serif; fill: #111; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.pname { font: 800 1px Stencil, Impact, sans-serif; fill: #111; opacity: .5; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pname { font: 800 1px Stencil, Cyrillic, Impact, sans-serif; fill: #111; opacity: .5; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .hit { stroke: #0000; stroke-width: 3; stroke-linecap: round; cursor: pointer; }
 .hot { stroke-linecap: round; stroke-width: 1.3; pointer-events: none; fill: none; }
 .hot.f { stroke: var(--cut); stroke-dasharray: 2.4 2; } .hot.s { stroke: #12a150; }
@@ -122,7 +129,7 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 36px; border: 0; bord
 
 /* A shipping label, stuck on the flap. */
 #label { background: var(--paper); margin: 0 -10px; padding: 18px 16px 20px; box-shadow: 3px 4px 0 #0002; }
-#ship-name { font: 800 32px/.95 Stencil, Impact, sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
+#ship-name { font: 800 32px/.95 Stencil, Cyrillic, Impact, sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
 #ship-what { margin: 6px 0 4px; font-size: 15px; }
 #label fieldset { border: 0; border-top: 2px solid var(--ink); margin: 14px 0 0; padding: 8px 0 0; }
 #label legend { float: left; width: 100%; padding: 0; margin-bottom: 6px; font-weight: 700; }
@@ -140,7 +147,14 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 36px; border: 0; bord
 
 #toast { position: fixed; left: 50%; bottom: 84px; max-width: min(460px, 90vw); padding: 13px 20px; background: var(--glue); color: var(--ink); font-weight: 700; transform: translate(-50%, 200px); transition: transform .3s cubic-bezier(.3, 1.3, .5, 1); z-index: 9; }
 #toast.on { transform: translate(-50%, 0); }
-#box.over::before { content: "Dépose ton modèle"; position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: #241a10d9; color: var(--kraft); font: 800 10vw/1 Stencil, Impact, sans-serif; text-transform: uppercase; }
+#box.over::before { content: attr(data-drop); position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: #241a10d9; color: var(--kraft); font: 800 10vw/1 Stencil, Cyrillic, Impact, sans-serif; text-transform: uppercase; }
+/* Scripts other than Latin. Barlow has no 400: only the Cyrillic letters get lighter. */
+body:lang(ru), .slab small:lang(ru) { font-weight: 400; }
+h1:lang(ar), h2:lang(ar), #ship-name:lang(ar), #count:lang(ar) { line-height: 1.25 !important; }
+h1:lang(zh), h1:lang(ja), #ship-name:lang(zh), #ship-name:lang(ja) { line-height: 1.1 !important; }
+#steps button:lang(zh), #steps button:lang(ja) { writing-mode: horizontal-tb; white-space: nowrap; }
+#count:lang(ja), #count:lang(zh) { word-break: keep-all; }
+
 .busy #sheets { opacity: .55; transition: opacity .2s .25s; }
 
 @media (max-width: 960px) {

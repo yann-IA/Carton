@@ -6,13 +6,14 @@ Turns a 3D object into a pattern to print or laser cut, with numbered glue tabs 
 
 ![Cardboard Maker: the model in 3D on the left, its flat pattern on the right](docs/images/cardboard-maker.png)
 
-The interface is in French for now. Its three steps:
+The interface speaks English, French, Spanish, Portuguese, German, Italian, Russian, Chinese, Japanese and Arabic. It starts
+in the language of your computer; the tile at the top right changes it. Its three steps:
 
-1. **Modèle** (model): open an OBJ, STL or GLB file, pick an example, or describe the object to an AI. A slider reduces
+1. **Model**: open an OBJ, STL or GLB file, pick an example, or describe the object to an AI. A slider reduces
    the number of triangles.
-2. **Patron** (pattern): size of the object, sheet or machine bed, glue tabs. Pieces too large for the sheet are split
+2. **Pattern**: size of the object, sheet or machine bed, glue tabs. Pieces too large for the sheet are split
    automatically. Click a fold to cut there, click an edge to join it back.
-3. **Sortie** (output): flat as PDF, SVG, EPS or DXF; in volume as STL or OBJ. The pattern comes **already colored**
+3. **Output**: flat as PDF, SVG, EPS or DXF; in volume as STL or OBJ. The pattern comes **already colored**
    or **to color in** (outlines, folds and numbers only).
 
 Two edges with the same number are glued together. Always print at 100%.
@@ -42,7 +43,7 @@ The application uses your own key: Anthropic, OpenAI, Google Gemini, Mistral, Op
 what it is modeling. Your provider bills each creation; the number of tokens is shown at the end.
 
 The key goes from your computer to the provider you chose, and nowhere else. It is forgotten when you quit, unless you
-tick "Garder la clé sur cet ordinateur" (keep the key on this computer): it is then written as plain text in a file of
+tick *Keep the key on this computer*: it is then written as plain text in a file of
 your user account (`%APPDATA%\Cardboard Maker` or `~/Library/Application Support/Cardboard Maker`).
 
 ## With an agent (MCP)
@@ -75,12 +76,13 @@ cargo test --workspace
 | `crates/fm-papercraft-wasm` | the same engine for the page |
 | `crates/cardboard-maker` | the application and the AI |
 | `web` | the interface, assembled into a single page by `scripts/build_page.py` |
+| `web/lang` | the words of the interface, one file per language |
 | `crates/fm-*` | Forgeron MCP |
 
 ## License
 
-MIT. Based on [forgeron-mcp](https://github.com/jsellam/forgeron-mcp) by jsellam (MIT). Fonts: Big Shoulders Stencil and
-Barlow Semi Condensed, under the OFL (`web/fonts`).
+MIT. Based on [forgeron-mcp](https://github.com/jsellam/forgeron-mcp) by jsellam (MIT). Fonts: Big Shoulders Stencil,
+Barlow Semi Condensed and Oswald, under the OFL (`web/fonts`).
 
 ---
 
@@ -88,6 +90,9 @@ Barlow Semi Condensed, under the OFL (`web/fonts`).
 
 Transforme un objet 3D en patron à imprimer ou à découper au laser, avec des languettes numérotées
 pour le remonter en carton.
+
+L'interface existe en anglais, français, espagnol, portugais, allemand, italien, russe, chinois, japonais et arabe. Elle
+s'ouvre dans la langue de l'ordinateur ; la case en haut à droite permet d'en changer. Ses trois étapes :
 
 1. **Modèle** : ouvre un fichier OBJ, STL ou GLB, prends un exemple, ou décris l'objet à une IA. Un curseur
    réduit le nombre de triangles.
@@ -157,9 +162,10 @@ cargo test --workspace
 | `crates/fm-papercraft-wasm` | le même moteur pour la page |
 | `crates/cardboard-maker` | l'application et l'IA |
 | `web` | l'interface, réunie en une seule page par `scripts/build_page.py` |
+| `web/lang` | les textes de l'interface, un fichier par langue |
 | `crates/fm-*` | Forgeron MCP |
 
 ## Licence
 
-MIT. Fondé sur [forgeron-mcp](https://github.com/jsellam/forgeron-mcp) de jsellam (MIT). Polices Big Shoulders Stencil
-et Barlow Semi Condensed, sous licence OFL (`web/fonts`).
+MIT. Fondé sur [forgeron-mcp](https://github.com/jsellam/forgeron-mcp) de jsellam (MIT). Polices Big Shoulders Stencil,
+Barlow Semi Condensed et Oswald, sous licence OFL (`web/fonts`).

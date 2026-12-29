@@ -9,22 +9,34 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB, OUT = ROOT / "web", ROOT / "web/cardboard-maker.html"
-SAMPLES = {"vaisseau": "Vaisseau", "voiture": "Voiture", "renard": "Renard"}
+SAMPLES = ("vaisseau", "voiture", "renard")
+LANGUAGES = ("en", "fr", "es", "pt", "de", "it", "ru", "zh", "ja", "ar")
 
 
 def sources():
     found = [ROOT / "scripts/build_page.py", ROOT / "rust-toolchain.toml"]
-    for d in ("web/src", "web/samples", "web/fonts", "crates/fm-papercraft/src", "crates/fm-papercraft-wasm/src"):
+    for d in ("web/src", "web/samples", "web/lang", "web/fonts", "crates/fm-papercraft/src", "crates/fm-papercraft-wasm/src"):
         found += (ROOT / d).iterdir()
     h = hashlib.sha256()
     for f in sorted(found, key=lambda f: f.relative_to(ROOT).as_posix()):
         h.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes().replace(b"\r\n", b"\n") + b"\0")
     return h.hexdigest()
+
+
+def languages():
+    """Every language has the words of English, with the same blanks to fill."""
+    all_ = {l: json.loads((WEB / f"lang/{l}.json").read_text("utf-8")) for l in LANGUAGES}
+    blanks = lambda v: sorted(re.findall(r"\{\w+\}", v)) if isinstance(v, str) else "plural" * ("other" in v)
+    for l, words in all_.items():
+        for k in all_["en"].keys() | words.keys():
+            assert k in words and k in all_["en"] and blanks(words[k]) == blanks(all_["en"][k]), f"{l}.json: {k}"
+    return all_
 
 
 def build():
@@ -35,14 +47,15 @@ def build():
     b64 = lambda b: base64.b64encode(b).decode()
     read = lambda n: (WEB / "src" / n).read_text("utf-8")
     css = read("style.css")
-    for f in ("stencil", "barlow-500", "barlow-700"):
+    for f in ("stencil", "barlow-500", "barlow-700", "cyrillic"):
         css = css.replace("{{font:%s}}" % f, b64((WEB / f"fonts/{f}.woff2").read_bytes()))
-    samples = {k: {"name": n, "mesh": json.loads((WEB / f"samples/{k}.json").read_text())} for k, n in SAMPLES.items()}
+    samples = {k: {"mesh": json.loads((WEB / f"samples/{k}.json").read_text())} for k in SAMPLES}
     page = read("index.html")
     for mark, text in (
         ("/*{{style.css}}*/", css),
         ("/*{{view3d.js}}*/", read("view3d.js")),
         ("/*{{app.js}}*/", read("app.js")),
+        ("{{languages}}", json.dumps(languages(), ensure_ascii=False, separators=(",", ":"))),
         ("{{samples}}", json.dumps(samples, separators=(",", ":"))),
         ("{{wasm}}", b64(wasm)),
     ):

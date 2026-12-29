@@ -120,7 +120,11 @@ fn sheet_paths(l: &Layout, sheet: usize, o: &ExportOptions) -> Vec<Path> {
         }
     }
     if print && l.options.margin >= 6.0 {
-        let s = format!("{} - {}/{}", o.name, sheet + 1, l.stats.sheets);
+        let mut s = format!("{}/{}", sheet + 1, l.stats.sheets);
+        // The engraving font has Latin letters only.
+        if crate::stroke::drawable(&o.name) {
+            s = format!("{} - {s}", o.name);
+        }
         let w = crate::stroke::width(&s, 2.2);
         text(&crate::layout::Text {
             s,

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Cardboard Maker</title>
-<meta name="claude:search" content="Atelier de papercraft : ouvre un modèle 3D low poly, le montre assemblé sur du carton kraft, le déplie sur des feuilles posées sur un tapis de découpe bleu, avec languettes numérotées, puis exporte en PDF, SVG, EPS, DXF, OBJ ou STL. Équivalent d'un dépliant de maquettes en papier type Pepakura.">
+<meta name="claude:search" content="Papercraft workshop: opens a low-poly 3D model, shows it assembled on kraft board, unfolds it on sheets laid on a blue cutting mat with numbered glue tabs, and exports PDF, SVG, EPS, DXF, OBJ or STL, already colored or to color in. In ten languages. An alternative to paper model unfolders such as Pepakura.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <style>/*{{style.css}}*/</style>
@@ -17,66 +17,66 @@
 </svg>
 
 <main id="box">
-  <form id="flap" aria-label="Réglages" autocomplete="off">
+  <form id="flap" aria-label="Settings" data-aria="settings" autocomplete="off">
     <section data-step="1">
-      <h2>Modèle</h2>
-      <button type="button" class="slab" id="open">Ouvrir un fichier<small>OBJ, STL ou GLB, ou glisse-le ici</small></button>
+      <h2 data-t="model">Model</h2>
+      <button type="button" class="slab" id="open"><span data-t="open">Open a file</span><small data-t="open_hint">OBJ, STL or GLB, or drop it here</small></button>
       <input type="file" id="file" accept=".obj,.stl,.glb" hidden>
 
-      <h3>Exemples</h3>
+      <h3 data-t="samples">Examples</h3>
       <div class="row" id="samples"></div>
 
-      <h3 id="ai-title">Demander à une IA</h3>
+      <h3 id="ai-title" data-t="ai">Ask an AI</h3>
       <div id="ai">
-        <textarea id="ai-prompt" rows="3" aria-labelledby="ai-title" placeholder="Une camionnette de livraison des années 60, toit bombé, phares ronds"></textarea>
+        <textarea id="ai-prompt" rows="3" aria-labelledby="ai-title" placeholder="A 1960s delivery van, rounded roof, round headlights" data-ph="ai_example"></textarea>
         <div class="two">
-          <label>Fournisseur<select id="ai-provider"></select></label>
-          <label>Modèle<select id="ai-model"></select></label>
+          <label><span data-t="provider">Provider</span><select id="ai-provider"></select></label>
+          <label><span data-t="model">Model</span><select id="ai-model"></select></label>
         </div>
-        <label id="ai-url-field" hidden>Adresse du serveur<input id="ai-url" type="url" placeholder="http://localhost:11434/v1"></label>
-        <label id="ai-key-field">Clé API<input id="ai-key" type="password" autocomplete="off" spellcheck="false"></label>
-        <label class="check"><input type="checkbox" id="ai-remember">Garder la clé sur cet ordinateur</label>
-        <div id="ai-retouch-field" hidden><label class="check"><input type="checkbox" id="ai-retouch" checked>Retoucher l’objet que l’IA vient de faire</label></div>
-        <button type="button" class="slab ink" id="ai-go">Modéliser</button>
+        <label id="ai-url-field" hidden><span data-t="server">Server address</span><input id="ai-url" type="url" placeholder="http://localhost:11434/v1"></label>
+        <label id="ai-key-field"><span data-t="key">API key</span><input id="ai-key" type="password" autocomplete="off" spellcheck="false"></label>
+        <label class="check"><input type="checkbox" id="ai-remember"><span data-t="keep_key">Keep the key on this computer</span></label>
+        <div id="ai-retouch-field" hidden><label class="check"><input type="checkbox" id="ai-retouch" checked><span data-t="retouch">Change the object the AI just made</span></label></div>
+        <button type="button" class="slab ink" id="ai-go" data-t="make">Make the model</button>
         <ol id="ai-log" aria-live="polite"></ol>
       </div>
-      <p id="ai-off">La création par IA marche dans l’application Cardboard Maker pour Windows et macOS, avec ta propre clé API.</p>
+      <p id="ai-off" data-t="ai_off">The AI works in the Cardboard Maker app for Windows and macOS, with your own API key.</p>
 
-      <h3>Niveau de détail</h3>
+      <h3 data-t="detail">Level of detail</h3>
       <label class="slide"><output id="detail-out"></output><input type="range" id="detail" min="0" max="100" value="100"></label>
       <p class="hint" id="detail-hint"></p>
     </section>
 
     <section data-step="2" hidden>
-      <h2>Patron</h2>
-      <label>Plus grande dimension de l’objet<span class="unit"><input type="number" id="size" min="10" max="5000" step="5" value="200">mm</span></label>
-      <label>Feuille ou plateau<select id="paper"></select></label>
+      <h2 data-t="pattern">Pattern</h2>
+      <label><span data-t="size">Largest dimension of the object</span><span class="unit"><input type="number" id="size" min="10" max="5000" step="5" value="200">mm</span></label>
+      <label><span data-t="sheet">Sheet or machine bed</span><select id="paper"></select></label>
       <div class="two" id="custom">
-        <label>Largeur<span class="unit"><input type="number" id="page_w" min="60" max="10000" value="210">mm</span></label>
-        <label>Hauteur<span class="unit"><input type="number" id="page_h" min="60" max="10000" value="297">mm</span></label>
+        <label><span data-t="width">Width</span><span class="unit"><input type="number" id="page_w" min="60" max="10000" value="210">mm</span></label>
+        <label><span data-t="height">Height</span><span class="unit"><input type="number" id="page_h" min="60" max="10000" value="297">mm</span></label>
       </div>
       <div class="two">
-        <label>Marge<span class="unit"><input type="number" id="margin" min="0" max="50" value="8">mm</span></label>
-        <label>Entre les pièces<span class="unit"><input type="number" id="gap" min="0" max="30" step="0.5" value="3">mm</span></label>
+        <label><span data-t="margin">Margin</span><span class="unit"><input type="number" id="margin" min="0" max="50" value="8">mm</span></label>
+        <label><span data-t="gap">Between pieces</span><span class="unit"><input type="number" id="gap" min="0" max="30" step="0.5" value="3">mm</span></label>
       </div>
-      <h3>Languettes</h3>
+      <h3 data-t="tabs">Glue tabs</h3>
       <div class="picks" id="tabs">
-        <label><input type="radio" name="tabs" value="single" checked>Une par couture</label>
-        <label><input type="radio" name="tabs" value="double">Des deux côtés</label>
-        <label><input type="radio" name="tabs" value="none">Aucune</label>
+        <label><input type="radio" name="tabs" value="single" checked><span data-t="tabs_single">One per seam</span></label>
+        <label><input type="radio" name="tabs" value="double"><span data-t="tabs_double">On both sides</span></label>
+        <label><input type="radio" name="tabs" value="none"><span data-t="tabs_none">None</span></label>
       </div>
-      <label>Profondeur<span class="unit"><input type="number" id="tab_depth" min="2" max="40" step="0.5" value="7">mm</span></label>
-      <h3>Impression</h3>
-      <label class="check"><input type="checkbox" id="inside">Traits et numéros à l’intérieur de l’objet</label>
-      <button type="button" class="slab" id="again">Redécouper depuis zéro</button>
+      <label><span data-t="depth">Depth</span><span class="unit"><input type="number" id="tab_depth" min="2" max="40" step="0.5" value="7">mm</span></label>
+      <h3 data-t="printing">Printing</h3>
+      <label class="check"><input type="checkbox" id="inside"><span data-t="inside">Lines and numbers inside the object</span></label>
+      <button type="button" class="slab" id="again" data-t="again">Start the cutting over</button>
     </section>
 
     <section data-step="3" hidden>
-      <h2>Sortie</h2>
+      <h2 data-t="output">Output</h2>
       <div id="label">
         <p id="ship-name"></p>
         <p id="ship-what"></p>
-        <fieldset><legend>Patron à plat</legend>
+        <fieldset><legend data-t="flat_files">Flat pattern</legend>
           <div class="formats">
             <label><input type="radio" name="format" value="pdf" checked>PDF</label>
             <label><input type="radio" name="format" value="svg">SVG</label>
@@ -84,64 +84,66 @@
             <label><input type="radio" name="format" value="dxf">DXF</label>
           </div>
         </fieldset>
-        <fieldset><legend>Objet en volume</legend>
+        <fieldset><legend data-t="solid_files">Object in 3D</legend>
           <div class="formats">
             <label><input type="radio" name="format" value="stl">STL</label>
             <label><input type="radio" name="format" value="obj">OBJ</label>
           </div>
         </fieldset>
-        <fieldset id="paint"><legend>Version</legend>
+        <fieldset id="paint"><legend data-t="version">Version</legend>
           <div class="versions">
-            <label><input type="radio" name="paint" value="yes" checked><svg viewBox="0 0 64 40" aria-hidden="true"><path fill="#d9412b" d="M8 32 20 8h24l12 24z"/><path fill="#5aa9c8" d="m20 8-6 12h36L44 8z"/><path class="ol" d="M8 32 20 8h24l12 24zM14 20h36"/></svg>Déjà colorié</label>
-            <label><input type="radio" name="paint" value="no"><svg viewBox="0 0 64 40" aria-hidden="true"><path fill="#fff" d="M8 32 20 8h24l12 24z"/><path class="ol" d="M8 32 20 8h24l12 24zM14 20h36"/></svg>À colorier</label>
+            <label><input type="radio" name="paint" value="yes" checked><svg viewBox="0 0 64 40" aria-hidden="true"><path fill="#d9412b" d="M8 32 20 8h24l12 24z"/><path fill="#5aa9c8" d="m20 8-6 12h36L44 8z"/><path class="ol" d="M8 32 20 8h24l12 24zM14 20h36"/></svg><span data-t="colored">Already colored</span></label>
+            <label><input type="radio" name="paint" value="no"><svg viewBox="0 0 64 40" aria-hidden="true"><path fill="#fff" d="M8 32 20 8h24l12 24z"/><path class="ol" d="M8 32 20 8h24l12 24zM14 20h36"/></svg><span data-t="to_color">To color in</span></label>
           </div>
         </fieldset>
-        <fieldset id="machine"><legend>Tracé pour</legend>
+        <fieldset id="machine"><legend data-t="drawn_for">Drawn for</legend>
           <div class="picks">
-            <label><input type="radio" name="style" value="print" checked>Imprimante</label>
-            <label><input type="radio" name="style" value="laser">Découpe laser</label>
+            <label><input type="radio" name="style" value="print" checked><span data-t="printer">Printer</span></label>
+            <label><input type="radio" name="style" value="laser"><span data-t="laser_cutter">Laser cutter</span></label>
           </div>
         </fieldset>
-        <label class="check" id="numbers-field"><input type="checkbox" id="numbers" checked>Numéros et noms de pièces</label>
+        <label class="check" id="numbers-field"><input type="checkbox" id="numbers" checked><span data-t="numbers">Numbers and piece names</span></label>
         <p class="hint" id="format-hint"></p>
-        <button type="button" class="slab ink" id="save">Télécharger</button>
+        <button type="button" class="slab ink" id="save">Download</button>
       </div>
     </section>
   </form>
 
-  <nav id="steps" aria-label="Étapes">
-    <button type="button" data-step="1" aria-expanded="true"><b>1</b>Modèle</button>
-    <button type="button" data-step="2" aria-expanded="false"><b>2</b>Patron</button>
-    <button type="button" data-step="3" aria-expanded="false"><b>3</b>Sortie</button>
+  <nav id="steps" aria-label="Steps" data-aria="steps">
+    <button type="button" data-step="1" aria-expanded="true"><b>1</b><span data-t="model">Model</span></button>
+    <button type="button" data-step="2" aria-expanded="false"><b>2</b><span data-t="pattern_short">Pattern</span></button>
+    <button type="button" data-step="3" aria-expanded="false"><b>3</b><span data-t="output">Output</span></button>
   </nav>
 
-  <section id="stage" aria-label="Objet en volume">
-    <canvas id="view" tabindex="0" aria-label="Vue 3D : glisser pour tourner, molette pour zoomer"></canvas>
+  <section id="stage" aria-label="Object in 3D" data-aria="solid_files">
+    <canvas id="view" tabindex="0" aria-label="3D view: drag to turn, scroll to zoom" data-aria="view_3d"></canvas>
     <header>
       <h1 id="name">Cardboard Maker</h1>
       <p id="dims"></p>
     </header>
     <div id="lever">
-      <span>À plat</span>
-      <input type="range" id="fold" min="0" max="1000" value="1000" aria-label="Pliage, de à plat à monté">
-      <span>Monté</span>
+      <span data-t="flat">Flat</span>
+      <input type="range" id="fold" min="0" max="1000" value="1000" aria-label="Folding, from flat to assembled" data-aria="folding">
+      <span data-t="built">Assembled</span>
     </div>
   </section>
 
-  <section id="mat" aria-label="Patron à plat">
+  <section id="mat" aria-label="Flat pattern" data-aria="flat_files">
     <svg id="sheets"></svg>
     <header>
       <p id="count"></p>
       <div id="tools">
-        <button type="button" id="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler"><svg><use href="#i-undo"/></svg></button>
-        <button type="button" id="redo" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir"><svg><use href="#i-redo"/></svg></button>
-        <button type="button" id="fit" title="Tout voir (0)" aria-label="Tout voir"><svg><use href="#i-fit"/></svg></button>
+        <label id="tongue"><span aria-hidden="true"></span><select id="lang" aria-label="Language" data-aria="choose"></select></label>
+        <button type="button" id="undo" data-key="Ctrl+Z" aria-label="Undo" data-aria="undo"><svg><use href="#i-undo"/></svg></button>
+        <button type="button" id="redo" data-key="Ctrl+Shift+Z" aria-label="Redo" data-aria="redo"><svg><use href="#i-redo"/></svg></button>
+        <button type="button" id="fit" data-key="0" aria-label="See everything" data-aria="fit"><svg><use href="#i-fit"/></svg></button>
       </div>
     </header>
     <p id="tip"></p>
   </section>
   <p id="toast" role="status"></p>
 </main>
+<script type="application/json" id="lang-data">{{languages}}</script>
 <script type="application/json" id="samples-data">{{samples}}</script>
 <script type="text/plain" id="engine-wasm">{{wasm}}</script>
 <script>

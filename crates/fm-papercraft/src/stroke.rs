@@ -52,16 +52,23 @@ fn glyph(c: char) -> &'static str {
 
 fn plain(c: char) -> char {
     match c {
-        'à' | 'â' | 'ä' | 'á' | 'ã' | 'À' | 'Â' | 'Ä' | 'Á' => 'A',
+        'à' | 'â' | 'ä' | 'á' | 'ã' | 'À' | 'Â' | 'Ä' | 'Á' | 'Ã' => 'A',
         'é' | 'è' | 'ê' | 'ë' | 'É' | 'È' | 'Ê' | 'Ë' => 'E',
-        'î' | 'ï' | 'í' | 'Î' | 'Ï' => 'I',
-        'ô' | 'ö' | 'ó' | 'õ' | 'Ô' | 'Ö' => 'O',
-        'ù' | 'û' | 'ü' | 'ú' | 'Ù' | 'Û' | 'Ü' => 'U',
+        'î' | 'ï' | 'í' | 'ì' | 'Î' | 'Ï' | 'Í' | 'Ì' => 'I',
+        'ô' | 'ö' | 'ó' | 'õ' | 'ò' | 'Ô' | 'Ö' | 'Ó' | 'Õ' | 'Ò' => 'O',
+        'ù' | 'û' | 'ü' | 'ú' | 'Ù' | 'Û' | 'Ü' | 'Ú' => 'U',
         'ç' | 'Ç' => 'C',
+        'ß' => 'S',
         'ñ' | 'Ñ' => 'N',
         '_' => '-',
         c => c.to_ascii_uppercase(),
     }
+}
+
+/// Whether every character of `text` has a glyph.
+pub fn drawable(text: &str) -> bool {
+    text.chars()
+        .all(|c| c == ' ' || !glyph(plain(c)).is_empty())
 }
 
 /// Width of `text` at a given height.
@@ -92,4 +99,16 @@ pub fn strokes(text: &str, at: P2, angle: f64, size: f64) -> Vec<Vec<P2>> {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::drawable;
+
+    #[test]
+    fn knows_what_it_can_write() {
+        assert!(drawable("Köche à l_eau 12"));
+        assert!(!drawable("Звездолёт"));
+        assert!(!drawable("宇宙船"));
+    }
 }
