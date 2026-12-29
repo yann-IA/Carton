@@ -1,0 +1,4 @@
+/target
+.forgeron-mcp/
+*.orig
+/tests/output/

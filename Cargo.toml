@@ -1,0 +1,55 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/fm-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.89"
+repository = "https://github.com/jsellam/forgeron-mcp"
+
+[workspace.dependencies]
+fm-core = { path = "crates/fm-core" }
+fm-scene = { path = "crates/fm-scene" }
+fm-render = { path = "crates/fm-render" }
+fm-uv = { path = "crates/fm-uv" }
+fm-paint = { path = "crates/fm-paint" }
+fm-export = { path = "crates/fm-export" }
+fm-tools = { path = "crates/fm-tools" }
+fm-server = { path = "crates/fm-server" }
+
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+schemars = "1.2"
+thiserror = "2"
+glam = { version = "0.34", features = ["serde"] }
+clap = { version = "4.6", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "io-std", "io-util", "net", "signal", "process"] }
+rayon = "1.12"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+# No panic = "abort": a panic in one tool call must not take down the daemon and the
+# unsaved work of every agent (Engine::mutate catches it and restores the object).
+
+# Release artifacts built by `dist` use the release settings above.
+[profile.dist]
+inherits = "release"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# Every unwrap packs: too slow unoptimized.
+[profile.dev.package.fm-uv]
+opt-level = 2
+
+[workspace.lints.clippy]
+# ToolError carries a message, a hint and details for agents; errors are not on hot paths.
+result_large_err = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
