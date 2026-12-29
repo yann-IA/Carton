@@ -1,9 +1,93 @@
 # Cardboard Maker
 
+**English** | [Français](#français)
+
+Turns a 3D object into a pattern to print or laser cut, with numbered glue tabs to put it back together in cardboard.
+
+![Cardboard Maker: the model in 3D on the left, its flat pattern on the right](docs/images/cardboard-maker.png)
+
+The interface is in French for now. Its three steps:
+
+1. **Modèle** (model): open an OBJ, STL or GLB file, pick an example, or describe the object to an AI. A slider reduces
+   the number of triangles.
+2. **Patron** (pattern): size of the object, sheet or machine bed, glue tabs. Pieces too large for the sheet are split
+   automatically. Click a fold to cut there, click an edge to join it back.
+3. **Sortie** (output): flat as PDF, SVG, EPS or DXF; in volume as STL or OBJ. The pattern comes **already colored**
+   or **to color in** (outlines, folds and numbers only).
+
+Two edges with the same number are glued together. Always print at 100%.
+Dashes: mountain fold. Dash-dot: valley fold. Solid line: cut.
+In laser style: red cuts, blue is a mountain fold, green a valley fold, black engraves.
+
+## Install
+
+GitHub builds the applications: **Actions** tab, "Cardboard Maker" workflow, latest successful run, *Artifacts* section
+(you need to be signed in to GitHub). A `v…` tag also publishes them under *Releases*.
+
+- **Windows**: `Cardboard Maker.exe`, nothing to install. The application is not signed, so SmartScreen warns you the
+  first time: *More info*, then *Run anyway*.
+- **macOS** (Intel and Apple Silicon): unzip, drag the app to *Applications*, open it. It is not signed by Apple, so
+  macOS blocks it the first time: *System Settings > Privacy & Security > Open Anyway*.
+
+The window is an Edge or Chrome window without an address bar, or else a tab in your browser. The application quits by
+itself a few seconds after you close it.
+
+Without installing anything: download [`web/cardboard-maker.html`](web/cardboard-maker.html) and double-click it. It
+works offline and has everything except the AI.
+
+## The AI
+
+The application uses your own key: Anthropic, OpenAI, Google Gemini, Mistral, OpenRouter, or an OpenAI-compatible server
+(Ollama, LM Studio). The model must be able to use tools; models that can see images do better, because the AI looks at
+what it is modeling. Your provider bills each creation; the number of tokens is shown at the end.
+
+The key goes from your computer to the provider you chose, and nowhere else. It is forgotten when you quit, unless you
+tick "Garder la clé sur cet ordinateur" (keep the key on this computer): it is then written as plain text in a file of
+your user account (`%APPDATA%\Cardboard Maker` or `~/Library/Application Support/Cardboard Maker`).
+
+## With an agent (MCP)
+
+This repository also contains [Forgeron MCP](docs/FORGERON.md), the low-poly modeler it is built on, with four more
+tools: `import_model`, `unfold`, `export_papercraft` and `cardboard_maker` (opens the current object in the interface).
+
+```sh
+cargo build --release -p forgeron-mcp
+```
+
+## Limits
+
+- Volumes that go through each other are unfolded separately: you glue them against one another.
+- Edges of a few millimeters have no room for a tab; the application tells you how many there are.
+- Pieces cannot be moved by hand on the sheet.
+- The thickness of the cardboard is not compensated: for thick board, make the object larger.
+
+## Develop
+
+```sh
+cargo run -p cardboard-maker          # the application
+python3 scripts/build_page.py         # after a change in web/ or crates/fm-papercraft
+cargo test --workspace
+```
+
+| Folder | Content |
+| --- | --- |
+| `crates/fm-papercraft` | unfolding, glue tabs, nesting, exports |
+| `crates/fm-papercraft-wasm` | the same engine for the page |
+| `crates/cardboard-maker` | the application and the AI |
+| `web` | the interface, assembled into a single page by `scripts/build_page.py` |
+| `crates/fm-*` | Forgeron MCP |
+
+## License
+
+MIT. Based on [forgeron-mcp](https://github.com/jsellam/forgeron-mcp) by jsellam (MIT). Fonts: Big Shoulders Stencil and
+Barlow Semi Condensed, under the OFL (`web/fonts`).
+
+---
+
+# Français
+
 Transforme un objet 3D en patron à imprimer ou à découper au laser, avec des languettes numérotées
 pour le remonter en carton.
-
-![Cardboard Maker](docs/images/cardboard-maker.png)
 
 1. **Modèle** : ouvre un fichier OBJ, STL ou GLB, prends un exemple, ou décris l'objet à une IA. Un curseur
    réduit le nombre de triangles.
@@ -18,8 +102,8 @@ En style laser : rouge couper, bleu pli montagne, vert pli vallée, noir graver.
 
 ## Installer
 
-Les applications sont construites par GitHub : onglet **Actions**, workflow « Cardboard Maker », dernière exécution,
-section *Artifacts*. Un tag `v…` les publie aussi dans *Releases*.
+Les applications sont construites par GitHub : onglet **Actions**, workflow « Cardboard Maker », dernière exécution
+réussie, section *Artifacts* (il faut être connecté à GitHub). Un tag `v…` les publie aussi dans *Releases*.
 
 - **Windows** : `Cardboard Maker.exe`, rien à installer. L'application n'est pas signée, donc SmartScreen prévient au
   premier lancement : *Informations complémentaires*, puis *Exécuter quand même*.
@@ -29,8 +113,8 @@ section *Artifacts*. Un tag `v…` les publie aussi dans *Releases*.
 La fenêtre est celle d'Edge ou de Chrome, sans barre d'adresse, ou à défaut un onglet du navigateur. L'application se
 ferme toute seule quelques secondes après la fenêtre.
 
-Sans rien installer : [`web/cardboard-maker.html`](web/cardboard-maker.html) s'ouvre d'un double-clic et marche hors
-ligne. Il ne lui manque que l'IA.
+Sans rien installer : [`web/cardboard-maker.html`](web/cardboard-maker.html) se télécharge et s'ouvre d'un double-clic,
+même hors ligne. Il ne lui manque que l'IA.
 
 ## L'IA
 
