@@ -69,7 +69,7 @@ fn preview(ctx: &ToolContext, p: PreviewParams) -> ToolResult<ToolOutput> {
 }
 
 /// Percent-encode a query value.
-fn encode_query(s: &str) -> String {
+pub(super) fn encode_query(s: &str) -> String {
     let mut out = String::new();
     for b in s.bytes() {
         if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
@@ -82,7 +82,7 @@ fn encode_query(s: &str) -> String {
 }
 
 /// Open `url` with the platform's default browser. `FORGERON_MCP_NO_BROWSER` disables it.
-fn open_browser(url: &str) -> Result<(), String> {
+pub(super) fn open_browser(url: &str) -> Result<(), String> {
     if std::env::var_os("FORGERON_MCP_NO_BROWSER").is_some() {
         return Err("FORGERON_MCP_NO_BROWSER is set".into());
     }

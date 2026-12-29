@@ -26,6 +26,7 @@ pub use tokio_util::sync::CancellationToken;
 
 const INDEX_HTML: &str = include_str!("../web/index.html");
 const VIEWER_JS: &str = include_str!("../web/viewer.js");
+const CARDBOARD_HTML: &str = include_str!("../../../web/cardboard-maker.html");
 
 type Body = BoxBody<Bytes, Infallible>;
 type OnActivity = Arc<dyn Fn() + Send + Sync>;
@@ -348,6 +349,20 @@ async fn handle(sh: Arc<Shared>, req: Request<Incoming>) -> Result<Response<Body
     let resp = match rest.as_str() {
         "" | "index.html" => respond(StatusCode::OK, "text/html; charset=utf-8", INDEX_HTML),
         "viewer.js" => respond(StatusCode::OK, "text/javascript; charset=utf-8", VIEWER_JS),
+        "cardboard" => respond(StatusCode::OK, "text/html; charset=utf-8", CARDBOARD_HTML),
+        "api/paper.json" => {
+            touch(&sh);
+            let object = query_param(&req, "object").unwrap_or_default();
+            let made = tokio::task::spawn_blocking(move || {
+                fm_tools::tools::papercraft::prepared(&fm_tools::ToolContext::new(&engine), &object)
+                    .map(|mesh| json!({ "name": object, "mesh": mesh }).to_string())
+            });
+            match made.await {
+                Ok(Ok(v)) => respond(StatusCode::OK, "application/json", v),
+                Ok(Err(e)) => error(StatusCode::NOT_FOUND, e.message),
+                Err(e) => error(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+            }
+        }
         "api/scene" => {
             touch(&sh);
             // Reading waits for the edit in progress, if any: not on the async workers.

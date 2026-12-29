@@ -1,0 +1,19 @@
+[package]
+name = "fm-papercraft-wasm"
+description = "The papercraft engine for the browser (one JSON-in, JSON-out function)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+# Nothing to test here: the engine is tested in fm-papercraft.
+test = false
+doctest = false
+
+[dependencies]
+fm-papercraft.workspace = true
+
+[lints]
+workspace = true

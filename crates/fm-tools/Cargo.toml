@@ -13,6 +13,7 @@ fm-render.workspace = true
 fm-uv.workspace = true
 fm-paint.workspace = true
 fm-export.workspace = true
+fm-papercraft.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 schemars.workspace = true

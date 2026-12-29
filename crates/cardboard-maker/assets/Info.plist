@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Cardboard Maker</string>
+  <key>CFBundleDisplayName</key><string>Cardboard Maker</string>
+  <key>CFBundleIdentifier</key><string>fr.cardboardmaker.app</string>
+  <key>CFBundleExecutable</key><string>cardboard-maker</string>
+  <key>CFBundleIconFile</key><string>icon</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <!-- The window belongs to the browser: no icon of our own in the Dock. -->
+  <key>LSUIElement</key><true/>
+</dict>
+</plist>

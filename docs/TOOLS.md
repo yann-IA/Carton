@@ -24,6 +24,7 @@ Parts that overlap must never share a plane: when a part sits on or into another
 - **paint**: [`set_paint_mode`](#set_paint_mode), [`get_palette`](#get_palette), [`set_palette_color`](#set_palette_color), [`paint_faces`](#paint_faces), [`paint_group`](#paint_group), [`paint_gradient`](#paint_gradient), [`paint_noise`](#paint_noise), [`paint_ramp`](#paint_ramp), [`paint_pattern`](#paint_pattern), [`paint_material`](#paint_material), [`set_finish`](#set_finish), [`clear_paint`](#clear_paint), [`bake_texture`](#bake_texture), [`render_texture`](#render_texture), [`paint_decal`](#paint_decal), [`list_decals`](#list_decals), [`remove_decal`](#remove_decal)
 - **render**: [`render`](#render), [`compare_reference`](#compare_reference), [`preview`](#preview), [`render_ids`](#render_ids), [`pick_faces`](#pick_faces)
 - **export**: [`export_glb`](#export_glb), [`export_scene_glb`](#export_scene_glb)
+- **papercraft**: [`import_model`](#import_model), [`unfold`](#unfold), [`export_papercraft`](#export_papercraft), [`cardboard_maker`](#cardboard_maker)
 
 ## Server
 
@@ -1245,4 +1246,50 @@ No parameters.
 | `texture_filter` | "linear" \| "nearest" |  |  |  |
 | `tangents` | boolean |  | `false` | Write MikkTSpace tangents (default false). Only a normal map uses them, and Forgeron MCP exports none: enable this if you add one in your engine. |
 | `allow_outside_project` | boolean |  | `false` |  |
+
+## Papercraft
+
+### import_model
+
+*mutates*. Create an object from a 3D file (.obj, .stl or .glb), with its flat colors, reduced to `max_faces` triangles. Example: import_model {"object":"fox","path":"fox.stl","max_faces":200}
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  | Name of the object to create. |
+| `path` | string | yes |  | File to read: .obj, .stl or .glb. Relative paths are resolved against the project directory. |
+| `max_faces` | integer |  |  | Reduce the model to at most this many triangles (100-300 is comfortable to glue). |
+| `size` | number |  |  | Size of the largest dimension in meters (default: as in the file). |
+
+### unfold
+
+*read*. Lay an object flat for papercraft: pieces placed on sheets, with folds, cuts and numbered glue tabs (edges with the same number are glued together). Returns the counts and a picture of the sheets. Pieces too large for the sheet are split. Parts that go through each other are unfolded one by one: build one closed skin when the model should hold together. Example: unfold {"object":"fox","sheets":{"size":250,"page":[297,420]}}
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  |  |
+| `sheets` | object |  |  | Sheet size, model size and glue tabs. |
+
+### export_papercraft
+
+*read*. Write the flat pattern (.pdf with all sheets; .svg, .eps, .dxf: one file per sheet, numbered when there are several, or a .zip) or the model in millimeters (.obj, .stl). Same `sheets` as unfold. Example: export_papercraft {"object":"fox","path":"exports/fox.pdf","sheets":{"size":250}}
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  |  |
+| `path` | string | yes |  | Output path. Its extension sets the format: .pdf, .svg, .eps or .dxf for the flat pattern, .obj or .stl for the model in volume, .zip with `format` for one file per sheet. |
+| `format` | string |  |  | Format of the files in a .zip: "svg", "eps" or "dxf". |
+| `sheets` | object |  |  | The sheets. Lengths are in millimeters. |
+| `style` | "print" \| "laser" |  |  |  |
+| `colors` | boolean |  |  | Print the paint colors (default true). With false, only the outlines, folds and numbers: a version to color by hand. |
+| `numbers` | boolean |  |  | Write the matching numbers and the piece names (default true). |
+| `allow_outside_project` | boolean |  | `false` | Allow writing outside the project directory (default false). |
+
+### cardboard_maker
+
+*read*. Open Cardboard Maker in the web browser with an object: the person sees it fold and unfold, cuts and joins pieces by clicking edges, sets the sheets and downloads the files. Example: cardboard_maker {"object":"fox"}
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  |  |
+| `open` | boolean |  |  | Open the page in the default web browser (default true). With false, only the URL is returned. |
 

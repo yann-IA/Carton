@@ -10,6 +10,7 @@ pub mod history;
 pub mod modeling;
 pub mod nodes;
 pub mod paint;
+pub mod papercraft;
 pub mod picking;
 pub mod pivots;
 pub mod placement;
@@ -45,6 +46,7 @@ pub fn all_tools() -> Vec<ToolSpec> {
     v.extend(preview::tools());
     v.extend(picking::tools());
     v.extend(export::tools());
+    v.extend(papercraft::tools());
     v
 }
 

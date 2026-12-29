@@ -89,7 +89,15 @@ impl ToolSpec {
     /// Whether the tool has no effect at all: not on the scene, nor outside it (files, the
     /// browser). MCP clients may run such tools without asking.
     pub fn is_read_only(&self) -> bool {
-        !self.is_mutating() && !matches!(self.name, "export_glb" | "export_scene_glb" | "preview")
+        !self.is_mutating()
+            && !matches!(
+                self.name,
+                "export_glb"
+                    | "export_scene_glb"
+                    | "preview"
+                    | "export_papercraft"
+                    | "cardboard_maker"
+            )
     }
 
     /// Whether the tool can destroy something `undo` does not bring back: an object with its
@@ -97,7 +105,11 @@ impl ToolSpec {
     pub fn is_destructive(&self) -> bool {
         matches!(
             self.name,
-            "delete_object" | "delete_checkpoint" | "export_glb" | "export_scene_glb"
+            "delete_object"
+                | "delete_checkpoint"
+                | "export_glb"
+                | "export_scene_glb"
+                | "export_papercraft"
         )
     }
 }

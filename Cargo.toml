@@ -19,6 +19,7 @@ fm-paint = { path = "crates/fm-paint" }
 fm-export = { path = "crates/fm-export" }
 fm-tools = { path = "crates/fm-tools" }
 fm-server = { path = "crates/fm-server" }
+fm-papercraft = { path = "crates/fm-papercraft" }
 
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = { version = "1", features = ["preserve_order"] }
@@ -46,6 +47,10 @@ opt-level = 2
 
 # Every unwrap packs: too slow unoptimized.
 [profile.dev.package.fm-uv]
+opt-level = 2
+
+# Geometry loops: too slow unoptimized.
+[profile.dev.package.fm-papercraft]
 opt-level = 2
 
 [workspace.lints.clippy]
