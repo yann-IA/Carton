@@ -194,7 +194,7 @@ class View3D {
     const { canvas: c } = this, t = this.fold, w = c.width / c.height;
     const ease = t * t * (3 - 2 * t);
     const span = (this.flatSize * (1 - ease) + this.size * ease) / Math.min(1, w * 1.05) * 1.02;
-    const tan = Math.tan(0.24), d = span / 2 / tan / this.zoom;
+    const tan = Math.tan(0.24), d = span / 2 / tan / this.zoom * 1.1;
     const pitch = this.pitch * ease + 1.35 * (1 - ease), yaw = this.yaw * ease;
     const target = [0, this.height * 0.5 * ease, 0];
     const dir = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];

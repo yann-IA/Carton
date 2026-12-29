@@ -400,7 +400,13 @@ $('save').addEventListener('click', () => busy(async () => {
   const f = await engine.call({ op: 'export', layout: S.layout, export: { format: radio('format'), style: radio('style'), colors: tinted(), numbers: $('numbers').checked, name: S.name } });
   if (!$('paint').hidden && !tinted()) f.name = f.name.replace(/(\.\w+)$/, '-a-colorier$1');
   const blob = new Blob([Uint8Array.from(atob(f.data), c => c.charCodeAt(0))], { type: f.mime });
-  if (globalThis.claude && claude.downloads) { await claude.downloads.save(blob, f.name); return toast(f.name + ' est prêt.'); }
+  // Published on claude.ai, the page hands files over instead of downloading them.
+  if (window.claude && window.claude.use) {
+    const downloads = await window.claude.use('downloads');
+    if (!downloads) return toast('Téléchargement impossible ici. Ouvre le fichier cardboard-maker.html sur ton ordinateur.');
+    try { await downloads.save({ filename: f.name, data: blob }); toast(f.name + ' est prêt.'); } catch { toast('Téléchargement annulé.'); }
+    return;
+  }
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: f.name });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60e3);
   toast(f.name + ' est téléchargé.');
